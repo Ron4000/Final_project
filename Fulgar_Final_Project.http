@@ -1,0 +1,68 @@
+@Fulgar_Final_Project_HostAddress = http://localhost:5083
+
+### Create (POST /todos)
+POST {{Fulgar_Final_Project_HostAddress}}/todos
+Content-Type: application/json
+
+{
+  
+    "title": "Plan Outing with Friends",
+    "category": "Relationships",
+    "startDate": "2026-05-19",
+    "dueDate": "2026-05-24",  
+    "completedAt": null,
+    "priority": "Medium",
+    "status": "Pending"
+}
+
+###
+# Read all (GET /todos)
+GET {{Fulgar_Final_Project_HostAddress}}/todos
+Accept: application/json
+
+###
+# Read one (GET /todos/{id})
+GET {{Fulgar_Final_Project_HostAddress}}/todos/1
+Accept: application/json
+
+###
+# Update (PUT /todos/{id}) - full replace
+PUT {{Fulgar_Final_Project_HostAddress}}/todos/1
+Content-Type: application/json
+
+{
+  
+  "title": "Write Journal",
+  "category": "Personal",
+  "dueDate": "2026-05-19",
+  "startDate": "2026-05-17",
+  "completedAt": "2026-05-18",
+  "priority": "High",
+  "status": "completed"
+}
+
+###
+# Partial update (PATCH /todos/{id}) - only send fields to change
+PATCH {{Fulgar_Final_Project_HostAddress}}/todo/3
+Content-Type: application/json
+
+{
+  "completedAt" : null
+}
+
+###
+# Delete (DELETE /todo/{id}) - note route is /todo/{id}
+DELETE {{Fulgar_Final_Project_HostAddress}}/todo/1
+
+###
+
+GET {{Fulgar_Final_Project_HostAddress}}/tasks?from=2026-05-17&to=2026-05-18
+Accept: application/json
+
+###
+
+# Summary (GET /tasks/summary)
+GET {{Fulgar_Final_Project_HostAddress}}/tasks/summary
+Accept: application/json
+
+###
